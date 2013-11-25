@@ -1,6 +1,10 @@
 #Create Amazon Web Services (AWS) Account#
 
-``http://aws.amazon.com``
+Go to [Amazon Web Services](http://aws.amazon.com) to set up or access an account.
+
+[AWS Documentation](http://aws.amazon.com/documentation/) provides the most up-to-date information for using AWS.
+
+Account security credentials (AWS Access Key ID, AWS Secret Access Key, and AWS User Name) will be needed for SMRTCluster configuration, so be sure to record these and store in secure location.
 
 #Install StarCluster#
 
@@ -36,10 +40,10 @@ The following packages are optional and used for generating resource load plots 
 
 ``mkdir ~/.starcluster``
 
-
-Use the config file template found here.  Download and copy to
+Use the config file template found [here](https://raw.github.com/jkaralius/SMRTCluster/master/config).  Download and copy to
 
 ``cd ~/.starcluster``
+
 ``wget https://raw.github.com/jkaralius/SMRTCluster/master/config``
 
 
@@ -55,17 +59,18 @@ You will need the following security credentials:
 If you must retrieve existing secret access keys:
 Go to the legacy [Security Credentials](https://portal.aws.amazon.com/gp/aws/securityCredentials) page and then save your keys in a secure location. The legacy Security Credentials page will be removed in the near future.
 
-For more information on AWS Security Credentials, see
+For more information on AWS Security Credentials, see (http://aws.amazon.com/documentation/iam/)
 
-#Launch Starcluster#
+#Launch StarCluster#
 
 ``starcluster start smrtclust``
 
+The startup process will take a few minutes, usually 3-4 minutes for a 6-node cluster.
 
-#Download SMRT Analysis#
-``http://pacbiodevnet.com``
 
-Switch to smrtanalysis user:
+#Set up SMRT Analysis on New Cluster#
+
+Switch to `smrtanalysis` user:
 ``su smrtanalysis``
 
 Define $SMRT_ROOT
@@ -74,15 +79,24 @@ Define $SMRT_ROOT
 cd into $SMRT_ROOT
 ``cd $SMRT_ROOT``
 
+
+(This step only needs to be done if the executable is not found on the EBS volume, which it is.)
+Download the latest SMRT Analysis executable from [PacBio DevNet](http://pacbiodevnet.com)
+
+``wget http://programs.pacificbiosciences.com/l/1652/2013-11-05/2tqk61``
+
+
 Run SMRT Analysis installation program.
 ``bash ./smrtanalysis-2.2.0.current_Ubuntu-12.04.run --no-extract``
 
+
+###Start `tomcat` and `kodos` daemons as root###
+
 Log out of smrtanalysis profile.
+
 ``exit``
 
-You should be back at root user
-
-Start `tomcat` and `kodos` daemons
+You should be back at root user.
 
 ``/etc/init.d/tomcatd start``
 
