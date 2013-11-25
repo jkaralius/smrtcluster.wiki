@@ -40,7 +40,7 @@ The following packages are optional and used for generating resource load plots 
 
 ``mkdir ~/.starcluster``
 
-Use the config file template found [here](https://raw.github.com/jkaralius/SMRTCluster/master/config).  Download and copy to
+Use the config file template found [here](https://raw.github.com/jkaralius/SMRTCluster/master/config).
 
 ``cd ~/.starcluster``
 
@@ -56,10 +56,12 @@ You will need the following security credentials:
 * AWS User Name
 
 
-If you must retrieve existing secret access keys:
+**If you must retrieve existing secret access keys:**
 Go to the legacy [Security Credentials](https://portal.aws.amazon.com/gp/aws/securityCredentials) page and then save your keys in a secure location. The legacy Security Credentials page will be removed in the near future.
 
 For more information on AWS Security Credentials, see (http://aws.amazon.com/documentation/iam/)
+
+**SMRTCluster AMI is currently set to private**
 
 #Launch StarCluster#
 
