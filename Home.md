@@ -1,3 +1,3 @@
 Welcome to the SMRTCluster wiki!
 
-[Getting Started]
+[[Getting Started]]
