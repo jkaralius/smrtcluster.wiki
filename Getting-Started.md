@@ -11,32 +11,74 @@ Account security credentials (AWS Access Key ID, AWS Secret Access Key, and AWS 
 Detailed instructions (including video tutorial) for installing and configuring StarCluster can be found at the [StarCluster](http://star.mit.edu/cluster/index.html) website.
 
 
-Installing latest stable release:
+###Installing latest stable release:###
 
-``sudo pip install StarCluster``
+    localuser@localhost:~$ sudo pip install StarCluster
 
 
+###To install the latest development version:###
 
-To install the latest development version:
+####Download tarball####
 
-``wget https://github.com/jtriley/StarCluster/archive/develop.zip``
+    localuser@localhost:~$ wget https://github.com/jtriley/StarCluster/archive/develop.zip
+    --2013-11-26 11:06:51--  https://github.com/jtriley/StarCluster/archive/develop.zip
+    Resolving github.com (github.com)... 192.30.252.130
+    Connecting to github.com (github.com)|192.30.252.130|:443... connected.
+    HTTP request sent, awaiting response... 302 Found
+    Location: https://codeload.github.com/jtriley/StarCluster/zip/develop [following]
+    --2013-11-26 11:06:51--  https://codeload.github.com/jtriley/StarCluster/zip/develop
+    Resolving codeload.github.com (codeload.github.com)... 192.30.252.146
+    Connecting to codeload.github.com (codeload.github.com)|192.30.252.146|:443... connected.
+    HTTP request sent, awaiting response... 200 OK
+    Length: unspecified [application/zip]
+    Saving to: `develop.zip'
+    
+    [          <=>                                                                  ] 2,476,126   1022K/s   in 2.4s
+    
+    2013-11-26 11:06:55 (1022 KB/s) - `develop.zip' saved [2476126]
+    
+    localuser@localhost:~$
 
-``unzip StarCluster-develop.zip``
 
-``cd ./StarCluster-develop/``
+####Extract and Install####
 
-``sudo python setup.py install``
+    localuser@localhost:~$ unzip ./develop.zip
+    Archive:  ./develop.zip
+    613822af404f77496996a556d0d298e78900e62c
+       creating: StarCluster-develop/
+      inflating: StarCluster-develop/.gitignore
+      inflating: StarCluster-develop/.travis.yml
+      inflating: StarCluster-develop/COPYING
+      inflating: StarCluster-develop/COPYING.LESSER
+      inflating: StarCluster-develop/Changelog
+      inflating: StarCluster-develop/MANIFEST.in
+    .
+    .
+    .
+    finishing deferred symbolic links:
+      StarCluster-develop/docs/sphinx/changelog.rst -> ../../Changelog
+    localuser@localhost:~$
+
+
+    localuser@localhost:~$ cd ./StarCluster-develop/
+    localuser@localhost:~/StarCluster-develop$ sudo python setup.py install
+    [sudo] password for localuser:
+    running install
+    .
+    .
+    .
+    Using /usr/local/lib/python2.7/dist-packages
+    Finished processing dependencies for StarCluster==0.9999
+    localuser@localhost:~/StarCluster-develop$
 
 
 The following packages are optional and used for generating resource load plots when running load balancing. (EXPERIMENTAL)
 
-``sudo pip install matplotlib``
-
-``sudo pip install numpy``
-
+    localuser@localhost:~/StarCluster-develop$ sudo pip install matplotlib
+    localuser@localhost:~/StarCluster-develop$ sudo pip install numpy
 
 
-#Configuration#
+##Cluster Configuration##
 
 ``mkdir ~/.starcluster``
 
@@ -110,27 +152,36 @@ Run SMRT Analysis installation program.
 (Example output from installation script)[[smrtanalysis 2.2_installation_output]]
 
 
-###Start `tomcat` and `kodos` daemons as _root_###
+####Exit out of _smrtanalysis_ profile.####
 
-Log out of smrtanalysis profile.
+    smrtanalysis@master:/mnt/ebs/pacbio$ exit
+    exit
+    root@master:~#
 
-``exit``
 
-You should be back at root user.
+You should be back at _root_ user.
 
-``/etc/init.d/tomcatd start``
+####Start `tomcat` and `kodos` daemons as _root_####
+    root@master:~# /etc/init.d/tomcatd start
+    Using CATALINA_BASE:   /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat
+    Using CATALINA_HOME:   /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat
+    Using CATALINA_TMPDIR: /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/temp
+    Using JRE_HOME:        /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/java
+    Using CLASSPATH:       /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/bin/bootstrap.jar:/mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/bin/tomcat-juli.jar
 
-``/etc/init.d/kodosd start``
+    root@master:~# /etc/init.d/kodosd start
+     * starting Kodos Secondary Auto-Analysis Daemon
+    root@master:~#
 
-SMRT Portal should be running and accessible at the Public DNS for the `master` node.
+SMRT Portal should be running and accessible at the Public DNS for the _master_ node.
 
 The Public DNS can be found by running
 ``starcluster listclusters``
-or through the EC2 dashboard (https://console.aws.amazon.com/ec2)
-
-http://<Public IP>:8080
+or through the [EC2 dashboard](https://console.aws.amazon.com/ec2)
 
 
-##Terminate Cluster##
+
+#Terminating Cluster#
+
 
 ``starcluster terminate smrtclust``
