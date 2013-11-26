@@ -6,7 +6,7 @@ Go to [Amazon Web Services](http://aws.amazon.com) to set up or access an accoun
 
 Account security credentials (AWS Access Key ID, AWS Secret Access Key, and AWS User Name) will be needed for SMRTCluster configuration, so be sure to record these and store in secure location.
 
-#Install StarCluster#
+##Install StarCluster##
 
 Detailed instructions (including video tutorial) for installing and configuring StarCluster can be found at the [StarCluster](http://star.mit.edu/cluster/index.html) website.
 
@@ -18,7 +18,9 @@ Detailed instructions (including video tutorial) for installing and configuring 
 
 ###To install the latest development version:###
 
-####Download tarball####
+The development version was used in this tutorial to take advantage of the latest bugfixes including support for the new C3 compute-optimized EC2 instances.
+
+####Download ZIP file####
 
     localuser@localhost:~$ wget https://github.com/jtriley/StarCluster/archive/develop.zip
     --2013-11-26 11:06:51--  https://github.com/jtriley/StarCluster/archive/develop.zip
@@ -42,6 +44,7 @@ Detailed instructions (including video tutorial) for installing and configuring 
 
 ####Extract and Install####
 
+####Unzip file####
     localuser@localhost:~$ unzip ./develop.zip
     Archive:  ./develop.zip
     613822af404f77496996a556d0d298e78900e62c
@@ -60,6 +63,8 @@ Detailed instructions (including video tutorial) for installing and configuring 
     localuser@localhost:~$
 
 
+####Install StarCluster####
+
     localuser@localhost:~$ cd ./StarCluster-develop/
     localuser@localhost:~/StarCluster-develop$ sudo python setup.py install
     [sudo] password for localuser:
@@ -70,6 +75,7 @@ Detailed instructions (including video tutorial) for installing and configuring 
     Using /usr/local/lib/python2.7/dist-packages
     Finished processing dependencies for StarCluster==0.9999
     localuser@localhost:~/StarCluster-develop$
+
 
 
 The following packages are optional and used for generating resource load plots when running load balancing. (EXPERIMENTAL)
