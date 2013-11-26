@@ -42,8 +42,6 @@ The development version was used in this tutorial to take advantage of the lates
     localuser@localhost:~$
 
 
-####Extract and Install####
-
 ####Unzip file####
     localuser@localhost:~$ unzip ./develop.zip
     Archive:  ./develop.zip
