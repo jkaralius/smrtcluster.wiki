@@ -63,6 +63,12 @@ For more information on AWS Security Credentials, see (http://aws.amazon.com/doc
 
 **SMRTCluster AMI is currently set to private**
 
+
+###Defining EC2 Keypairs###
+
+See ``starcluster createkey --help`` for instructions on how to create a new keypair.
+
+
 #Launch StarCluster#
 
 ``starcluster start smrtclust``
@@ -72,23 +78,26 @@ The startup process will take a few minutes, usually 3-4 minutes for a 6-node cl
 
 #Set up SMRT Analysis on New Cluster#
 
-Switch to `smrtanalysis` user:
+Switch to __smrtanalysis__ user:
+
 ``su smrtanalysis``
 
 Define $SMRT_ROOT
+
 ``SMRT_ROOT=/mnt/ebs/pacbio/``
 
 cd into $SMRT_ROOT
+
 ``cd $SMRT_ROOT``
 
 
-(This step only needs to be done if the executable is not found on the EBS volume, which it is.)
 Download the latest SMRT Analysis executable from [PacBio DevNet](http://pacbiodevnet.com)
 
-``wget http://programs.pacificbiosciences.com/l/1652/2013-11-05/2tqk61``
+``wget http://files.pacb.com/software/smrtanalysis/2.1.1/smrtanalysis-2.1.1-ubuntu-12.04.run``
 
 
 Run SMRT Analysis installation program.
+
 ``bash ./smrtanalysis-2.2.0.current_Ubuntu-12.04.run --no-extract``
 
 
