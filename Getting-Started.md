@@ -28,7 +28,7 @@ To install the latest development version:
 ``sudo python setup.py install``
 
 
-The following packages are optional and used for generating resource load plots when running load balancing. (Experimental)
+The following packages are optional and used for generating resource load plots when running load balancing. (EXPERIMENTAL)
 
 ``sudo pip install matplotlib``
 
@@ -73,32 +73,38 @@ See ``starcluster createkey --help`` for instructions on how to create a new key
 
 ``starcluster start smrtclust``
 
-The startup process will take a few minutes, usually 3-4 minutes for a 6-node cluster.
+The startup process will take a few minutes, can vary between 4-8 minutes for a 6-node cluster.
 
 
 #Set up SMRT Analysis on New Cluster#
 
-Switch to __smrtanalysis__ user:
+Log into _master_ node using the _starcluster_ command:
 
-``su smrtanalysis``
+``starcluster sshmaster smrtclust``
+
+
+
+Switch to _smrtanalysis_ user:
+
+``root@master:~# su smrtanalysis``
 
 Define $SMRT_ROOT
 
-``SMRT_ROOT=/mnt/ebs/pacbio/``
+``smrtanalysis@master:/root$ SMRT_ROOT=/mnt/ebs/pacbio/``
 
 cd into $SMRT_ROOT
 
-``cd $SMRT_ROOT``
+``smrtanalysis@master:/root$ cd $SMRT_ROOT``
 
 
 Download the latest SMRT Analysis executable from [PacBio DevNet](http://pacbiodevnet.com)
 
-``wget http://files.pacb.com/software/smrtanalysis/2.1.1/smrtanalysis-2.1.1-ubuntu-12.04.run``
+``smrtanalysis@master:/mnt/ebs/pacbio$ wget http://files.pacb.com/software/smrtanalysis/2.1.1/smrtanalysis-2.1.1-ubuntu-12.04.run``
 
 
 Run SMRT Analysis installation program.
 
-``bash ./smrtanalysis-2.2.0.current_Ubuntu-12.04.run --no-extract``
+``smrtanalysis@master:/mnt/ebs/pacbio$ bash ./smrtanalysis-2.1.1.-ubuntu-12.04.run``
 
 
 ###Start `tomcat` and `kodos` daemons as root###
