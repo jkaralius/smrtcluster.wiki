@@ -107,7 +107,10 @@ Run SMRT Analysis installation program.
 ``smrtanalysis@master:/mnt/ebs/pacbio$ bash ./smrtanalysis-2.1.1.-ubuntu-12.04.run``
 
 
-###Start `tomcat` and `kodos` daemons as root###
+(Example output from installation script)[[smrtanalysis 2.2_installation_output]]
+
+
+###Start `tomcat` and `kodos` daemons as _root_###
 
 Log out of smrtanalysis profile.
 
