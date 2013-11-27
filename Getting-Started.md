@@ -183,7 +183,8 @@ The Public DNS can be found by running
 ``starcluster listclusters``
 or through the [EC2 dashboard](https://console.aws.amazon.com/ec2)
 
-
+Example:
+(http://ec2-54-242-187-140.compute-1.amazonaws.com:8080)
 
 #Terminating Cluster#
 
