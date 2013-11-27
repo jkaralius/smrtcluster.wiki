@@ -84,13 +84,31 @@ The following packages are optional and used for generating resource load plots 
 
 ##Cluster Configuration##
 
-``mkdir ~/.starcluster``
+####Start `starcluster` and create default files:####
+
+    $ starcluster help
+    StarCluster - (http://star.mit.edu/cluster) (v. 0.9999)
+    Software Tools for Academics and Researchers (STAR)
+    Please submit bug reports to starcluster@mit.edu
+    
+    !!! ERROR - config file /home/jkaralius/.starcluster/config does not exist
+    
+    Options:
+    --------
+    [1] Show the StarCluster config template
+    [2] Write config template to /home/jkaralius/.starcluster/config
+    [q] Quit
+    
+    Please enter your selection: 2
+    
+    >>> Config template written to /home/jkaralius/.starcluster/config
+    >>> Please customize the config template
+    
 
 Use the config file template found [here](https://raw.github.com/jkaralius/SMRTCluster/master/config).
 
-``cd ~/.starcluster``
-
-``wget https://raw.github.com/jkaralius/SMRTCluster/master/config``
+    $ cd ~/.starcluster
+    $ wget https://raw.github.com/jkaralius/SMRTCluster/master/config
 
 
 ##Edit `config` with AWS Profile Settings##
