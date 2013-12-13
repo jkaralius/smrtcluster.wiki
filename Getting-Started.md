@@ -1,4 +1,4 @@
-#Create Amazon Web Services (AWS) Account#
+##Create Amazon Web Services (AWS) Account
 
 Go to [Amazon Web Services](http://aws.amazon.com) to set up or access an account.
 
@@ -6,21 +6,21 @@ Go to [Amazon Web Services](http://aws.amazon.com) to set up or access an accoun
 
 Account security credentials (AWS Access Key ID, AWS Secret Access Key, and AWS User Name) will be needed for SMRTCluster configuration, so be sure to record these and store in secure location.
 
-##Install StarCluster##
+##Install StarCluster
 
 Detailed instructions (including video tutorial) for installing and configuring StarCluster can be found at the [StarCluster](http://star.mit.edu/cluster/index.html) website.
 
 
-###Installing latest stable release:###
+###Installing latest stable release:
 
     localuser@localhost:~$ sudo pip install StarCluster
 
 
-###To install the latest development version:###
+###To install the latest development version:
 
 The development version was used in this tutorial to take advantage of the latest bugfixes including support for the new C3 compute-optimized EC2 instances.
 
-####Download ZIP file####
+####Download ZIP file
 
     localuser@localhost:~$ wget https://github.com/jtriley/StarCluster/archive/develop.zip
     --2013-11-26 11:06:51--  https://github.com/jtriley/StarCluster/archive/develop.zip
@@ -42,7 +42,7 @@ The development version was used in this tutorial to take advantage of the lates
     localuser@localhost:~$
 
 
-####Unzip file####
+####Unzip file
     localuser@localhost:~$ unzip ./develop.zip
     Archive:  ./develop.zip
     613822af404f77496996a556d0d298e78900e62c
@@ -61,7 +61,7 @@ The development version was used in this tutorial to take advantage of the lates
     localuser@localhost:~$
 
 
-####Install StarCluster####
+####Install StarCluster
 
     localuser@localhost:~$ cd ./StarCluster-develop/
     localuser@localhost:~/StarCluster-develop$ sudo python setup.py install
@@ -82,9 +82,9 @@ The following packages are optional and used for generating resource load plots 
     localuser@localhost:~/StarCluster-develop$ sudo pip install numpy
 
 
-##Cluster Configuration##
+##Cluster Configuration
 
-####Start `starcluster` and create default files:####
+####Start `starcluster` and create default files:
 
     $ starcluster help
     StarCluster - (http://star.mit.edu/cluster) (v. 0.9999)
@@ -111,7 +111,7 @@ Use the config file template found [here](https://raw.github.com/jkaralius/SMRTC
     $ wget https://raw.github.com/jkaralius/SMRTCluster/master/config
 
 
-##Edit `config` with AWS Profile Settings##
+##Edit `config` with AWS Profile Settings
 
 You will need the following security credentials:
 
@@ -128,19 +128,19 @@ For more information on AWS Security Credentials, see (http://aws.amazon.com/doc
 **SMRTCluster AMI is currently set to private**
 
 
-###Defining EC2 Keypairs###
+###Defining EC2 Keypairs
 
 See ``starcluster createkey --help`` for instructions on how to create a new keypair.
 
 
-#Launch StarCluster#
+#Launch StarCluster
 
 ``starcluster start smrtclust``
 
 The startup process will take a few minutes, can vary between 4-8 minutes for a 6-node cluster.
 
 
-#Set up SMRT Analysis on New Cluster#
+##Set up SMRT Analysis on New Cluster
 
 Log into _master_ node using the _starcluster_ command:
 
