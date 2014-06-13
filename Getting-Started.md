@@ -163,12 +163,12 @@ cd into $SMRT_ROOT
 
 Download the latest SMRT Analysis executable from [PacBio DevNet](http://pacbiodevnet.com)
 
-``smrtanalysis@master:/mnt/ebs/pacbio$ wget http://files.pacb.com/software/smrtanalysis/2.1.1/smrtanalysis-2.1.1-ubuntu-12.04.run``
+``smrtanalysis@master:/mnt/ebs/pacbio$ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377.run``
 
 
 Run SMRT Analysis installation program.
 
-``smrtanalysis@master:/mnt/ebs/pacbio$ bash ./smrtanalysis-2.1.1.-ubuntu-12.04.run``
+``smrtanalysis@master:/mnt/ebs/pacbio$ bash ./smrtanalysis-2.2.0.133377.run``
 
 
 (Example output from installation script)[[smrtanalysis 2.2_installation_output]]
@@ -185,11 +185,11 @@ You should be back at _root_ user.
 
 ####Start `tomcat` and `kodos` daemons as _root_####
     root@master:~# /etc/init.d/tomcatd start
-    Using CATALINA_BASE:   /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat
-    Using CATALINA_HOME:   /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat
-    Using CATALINA_TMPDIR: /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/temp
-    Using JRE_HOME:        /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/java
-    Using CLASSPATH:       /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/bin/bootstrap.jar:/mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/bin/tomcat-juli.jar
+    Using CATALINA_BASE:   /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.133377/redist/tomcat
+    Using CATALINA_HOME:   /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.133377/redist/tomcat
+    Using CATALINA_TMPDIR: /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.133377/redist/tomcat/temp
+    Using JRE_HOME:        /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.133377/redist/java
+    Using CLASSPATH:       /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.133377/redist/tomcat/bin/bootstrap.jar:/mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.133377/redist/tomcat/bin/tomcat-juli.jar
 
     root@master:~# /etc/init.d/kodosd start
      * starting Kodos Secondary Auto-Analysis Daemon
