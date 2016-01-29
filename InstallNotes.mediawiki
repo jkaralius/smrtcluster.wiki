@@ -1,0 +1,498 @@
+=Create Amazon Web Services (AWS) Account=
+
+Go to [http://aws.amazon.com Amazon Web Services] to set up or access an account.
+
+[http://aws.amazon.com/documentation/ AWS Documentation] provides the most up-to-date information for using AWS.
+
+Account security credentials (AWS Access Key ID, AWS Secret Access Key, and AWS User Name) will be needed for [[SMRTCluster]] configuration, so be sure to record these and store in secure location.
+
+=Install StarCluster=
+
+Detailed instructions (including video tutorial) for installing and configuring StarCluster can be found at the [http://star.mit.edu/cluster/index.html StarCluster] website.
+
+
+==Installing latest stable release==
+
+We are using virtualenv, so your system adminstrator (or `sudo`-privileged user) would need to set this set up.
+
+ sudo pip install --upgrade setuptools
+ sudo easy_install virtualenv
+
+ mkdir ~/env
+ cd ~/env/
+
+ virtualenv smrtcluster
+ New python executable in smrtcluster/bin/python
+ Installing  distribute.............................................................................................................................................................................................done.
+ Installing pip...............done.
+
+
+The following directories will have been created in ~/env/smrtcluster:
+
+ localuser@localhost:~/env$ cd ./smrtcluster/
+ localuser@localhost:~/env/smrtcluster$ ls
+ bin  include  lib  local
+
+Acitvate the `smrtcluster` environment:
+
+ localuser@localhost:~/env/smrtcluster$ source ./bin/activate
+
+You should now be in you virtual env for smrtcluster.  `sudo` is not needed for now on for installing packages.
+The command prompt will look different, so you can tell when you are in an activated VE.
+
+ (smrtcluster)localuser@localhost:~/env/smrtcluster$
+
+Further exploration of your new virtual environment:
+
+ (smrtcluster)localuser@localhost:~/env/smrtcluster$ echo $VIRTUAL_ENV
+ /home/localuser/env/smrtcluster
+ (smrtcluster)localuser@localhost:~/env/smrtcluster$ echo $PATH
+ /home/localuser/env/smrtcluster/bin:/home/localuser/bin:/opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+
+Install the latest stable release of StarCluster:
+
+ (smrtcluster)localuser@localhost:~/env/smrtcluster$ easy_install StarCluster
+ Searching for StarCluster
+ Reading http://pypi.python.org/simple/StarCluster/
+ Best match: StarCluster 0.94.3
+ Downloading https://pypi.python.org/packages/source/S/StarCluster/StarCluster-0.94.3.tar.gz#md5=40a3fca7cd134e3418d7e6479977bc9b
+ Processing StarCluster-0.94.3.tar.gz
+ Running StarCluster-0.94.3/setup.py -q bdist_egg --dist-dir /tmp/easy_install-veD_0i/StarCluster-0.94.3/egg-dist-tmp-2wptsi
+ warning: no previously-included files found matching 'requirements.txt'
+ warning: no previously-included files matching '*' found under directory 'docs/sphinx/_build'
+ Adding StarCluster 0.94.3 to easy-install.pth file
+ Installing starcluster script to /home/UNIXHOME/jkaralius/env/smrtcluster/bin
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/StarCluster-0.94.3-py2.7.egg
+ Processing dependencies for StarCluster
+ Searching for optcomplete>=1.2-devel
+ Reading http://pypi.python.org/simple/optcomplete/
+ Best match: optcomplete 1.2-devel
+ Downloading https://pypi.python.org/packages/source/o/optcomplete/optcomplete-1.2-devel.tar.gz#md5=6392cd0a7154b3394004d5ad9d913d59
+ Processing optcomplete-1.2-devel.tar.gz
+ Running optcomplete-1.2-devel/setup.py -q bdist_egg --dist-dir /tmp/easy_install-3hDlmO/optcomplete-1.2-devel/egg-dist-tmp-KnCO_E
+ zip_safe flag not set; analyzing archive contents...
+ Adding optcomplete 1.2-devel to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/optcomplete-1.2_devel-py2.7.egg
+ Searching for iptools>=0.6.1
+ Reading http://pypi.python.org/simple/iptools/
+ Best match: iptools 0.6.1
+ Downloading https://pypi.python.org/packages/source/i/iptools/iptools-0.6.1.tar.gz#md5=aed4045638fd40c16f8d9bb04606f700
+ Processing iptools-0.6.1.tar.gz
+ Running iptools-0.6.1/setup.py -q bdist_egg --dist-dir /tmp/easy_install-9AnYQM/iptools-0.6.1/egg-dist-tmp-9KnxMg
+ no previously-included directories found matching 'docs/_build'
+ Adding iptools 0.6.1 to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/iptools-0.6.1-py2.7.egg
+ Searching for pyasn1>=0.1.7
+ Reading http://pypi.python.org/simple/pyasn1/
+ Best match: pyasn1 0.1.7
+ Downloading https://pypi.python.org/packages/2.7/p/pyasn1/pyasn1-0.1.7-py2.7.egg#md5=15f079cabee01402bf86ca8b83356469
+ Processing pyasn1-0.1.7-py2.7.egg
+ creating /home/localuser/env/smrtcluster/lib/python2.7/site-packages/pyasn1-0.1.7-py2.7.egg
+ Extracting pyasn1-0.1.7-py2.7.egg to /home/UNIXHOME/jkaralius/env/smrtcluster/lib/python2.7/site-packages
+ Adding pyasn1 0.1.7 to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/pyasn1-0.1.7-py2.7.egg
+ Searching for decorator>=3.4.0
+ Reading http://pypi.python.org/simple/decorator/
+ Best match: decorator 3.4.0
+ Downloading https://pypi.python.org/packages/source/d/decorator/decorator-3.4.0.tar.gz#md5=1e8756f719d746e2fc0dd28b41251356
+ Processing decorator-3.4.0.tar.gz
+ Running decorator-3.4.0/setup.py -q bdist_egg --dist-dir /tmp/easy_install-GqnkXz/decorator-3.4.0/egg-dist-tmp-LqgJwy
+ warning: no previously-included files found matching 'Makefile'
+ Adding decorator 3.4.0 to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/decorator-3.4.0-py2.7.egg
+ Searching for Jinja2>=2.7
+ Reading http://pypi.python.org/simple/Jinja2/
+ Best match: Jinja2 2.7.1
+ Downloading https://pypi.python.org/packages/source/J/Jinja2/Jinja2-2.7.1.tar.gz#md5=282aed153e69f970d6e76f78ed9d027a
+ Processing Jinja2-2.7.1.tar.gz
+ Running Jinja2-2.7.1/setup.py -q bdist_egg --dist-dir /tmp/easy_install-RsvPsh/Jinja2-2.7.1/egg-dist-tmp-eJD40u
+ warning: no files found matching '*' under directory 'custom_fixers'
+ warning: no previously-included files matching '*' found under directory 'docs/_build'
+ warning: no previously-included files matching '*.pyc' found under directory 'jinja2'
+ warning: no previously-included files matching '*.pyc' found under directory 'docs'
+ warning: no previously-included files matching '*.pyo' found under directory 'jinja2'
+ warning: no previously-included files matching '*.pyo' found under directory 'docs'
+ Adding Jinja2 2.7.1 to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/Jinja2-2.7.1-py2.7.egg
+ Searching for workerpool>=0.9.2
+ Reading http://pypi.python.org/simple/workerpool/
+ Best match: workerpool 0.9.2
+ Downloading https://pypi.python.org/packages/source/w/workerpool/workerpool-0.9.2.tar.gz#md5=42904070f1a58f2a7b7276b22134375b
+ Processing workerpool-0.9.2.tar.gz
+ Running workerpool-0.9.2/setup.py -q bdist_egg --dist-dir /tmp/easy_install-xqHUvR/workerpool-0.9.2/egg-dist-tmp-ocHwx_
+ Adding workerpool 0.9.2 to easy-install.pth file
+  
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/workerpool-0.9.2-py2.7.egg
+ Searching for boto>=2.10.0
+ Reading http://pypi.python.org/simple/boto/
+ Best match: boto 2.20.1
+ Downloading https://pypi.python.org/packages/source/b/boto/boto-2.20.1.tar.gz#md5=a36482b5b81574aeffc57c2ed55bcb5d
+ Processing boto-2.20.1.tar.gz
+ Running boto-2.20.1/setup.py -q bdist_egg --dist-dir /tmp/easy_install-vt3BgS/boto-2.20.1/egg-dist-tmp-Ih5BpF
+ warning: no files found matching 'boto/mturk/test/*.doctest'
+ warning: no files found matching 'boto/mturk/test/.gitignore'
+ zip_safe flag not set; analyzing archive contents...
+ boto.connection: module references __file__
+ Adding boto 2.20.1 to easy-install.pth file
+ Installing dynamodb_load script to /home/localuser/env/smrtcluster/bin
+ Installing asadmin script to /home/localuser/env/smrtcluster/bin
+ Installing pyami_sendmail script to /home/localuser/env/smrtcluster/bin
+ Installing s3put script to /home/localuser/env/smrtcluster/bin
+ Installing bundle_image script to /home/localuser/env/smrtcluster/bin
+ Installing list_instances script to /home/localuser/env/smrtcluster/bin
+ Installing dynamodb_dump script to /home/localuser/env/smrtcluster/bin
+ Installing cwutil script to /home/localuser/env/smrtcluster/bin
+ Installing elbadmin script to /home/localuser/env/smrtcluster/bin
+ Installing cfadmin script to /home/localuser/env/smrtcluster/bin
+ Installing route53 script to /home/localuser/env/smrtcluster/bin
+ Installing mturk script to /home/localuser/env/smrtcluster/bin
+ Installing sdbadmin script to /home/localuser/env/smrtcluster/bin
+ Installing fetch_file script to /home/localuser/env/smrtcluster/bin
+ Installing kill_instance script to /home/localuser/env/smrtcluster/bin
+ Installing glacier script to /home/localuser/env/smrtcluster/bin
+ Installing cq script to /home/localuser/env/smrtcluster/bin
+ Installing taskadmin script to /home/localuser/env/smrtcluster/bin
+ Installing instance_events script to /home/localuser/env/smrtcluster/bin
+ Installing lss3 script to /home/localuser/env/smrtcluster/bin
+ Installing launch_instance script to /home/localuser/env/smrtcluster/bin
+ 
+ Installed /home/UNIXHOME/jkaralius/env/smrtcluster/lib/python2.7/site-packages/boto-2.20.1-py2.7.egg
+ Searching for paramiko>=1.11.0
+ Reading http://pypi.python.org/simple/paramiko/
+ Best match: paramiko 1.12.0
+ Downloading https://pypi.python.org/packages/source/p/paramiko/paramiko-1.12.0.tar.gz#md5=4187f77b1a5a313c899993930e30c321
+ Processing paramiko-1.12.0.tar.gz
+ Running paramiko-1.12.0/setup.py -q bdist_egg --dist-dir /tmp/easy_install-UeyOsp/paramiko-1.12.0/egg-dist-tmp-nqQfBa
+ zip_safe flag not set; analyzing archive contents...
+ Adding paramiko 1.12.0 to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/paramiko-1.12.0-py2.7.egg
+ Searching for markupsafe
+ Reading http://pypi.python.org/simple/markupsafe/
+ Best match: MarkupSafe 0.18
+ Downloading https://pypi.python.org/packages/source/M/MarkupSafe/MarkupSafe-0.18.tar.gz#md5=f8d252fd05371e51dec2fe9a36890687
+ Processing MarkupSafe-0.18.tar.gz
+ Running MarkupSafe-0.18/setup.py -q bdist_egg --dist-dir /tmp/easy_install-_ZYzSm/MarkupSafe-0.18/egg-dist-tmp-jXWlNG
+ Adding MarkupSafe 0.18 to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/MarkupSafe-0.18-py2.7-linux-x86_64.egg
+ Searching for ecdsa
+ Reading http://pypi.python.org/simple/ecdsa/
+ Best match: ecdsa 0.10
+ Downloading https://pypi.python.org/packages/source/e/ecdsa/ecdsa-0.10.tar.gz#md5=e95941b3bcbf1726472bb724d7478551
+ Processing ecdsa-0.10.tar.gz
+ Running ecdsa-0.10/setup.py -q bdist_egg --dist-dir /tmp/easy_install-2ZybPZ/ecdsa-0.10/egg-dist-tmp-1Pz8Ce
+ zip_safe flag not set; analyzing archive contents...
+ Adding ecdsa 0.10 to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/ecdsa-0.10-py2.7.egg
+ Searching for pycrypto>=2.1,!=2.4
+ Reading http://pypi.python.org/simple/pycrypto/
+ Best match: pycrypto 2.6.1
+ Downloading https://pypi.python.org/packages/source/p/pycrypto/pycrypto-2.6.1.tar.gz#md5=55a61a054aa66812daf5161a0d5d7eda
+ Processing pycrypto-2.6.1.tar.gz
+ Running pycrypto-2.6.1/setup.py -q bdist_egg --dist-dir /tmp/easy_install-IlpAim/pycrypto-2.6.1/egg-dist-tmp-iqGYZT
+ warning: GMP or MPIR library not found; Not building Crypto.PublicKey._fastmath.
+ zip_safe flag not set; analyzing archive contents...
+ Adding pycrypto 2.6.1 to easy-install.pth file
+ 
+ Installed /home/localuser/env/smrtcluster/lib/python2.7/site-packages/pycrypto-2.6.1-py2.7-linux-x86_64.egg
+ Finished processing dependencies for StarCluster
+ (smrtcluster)localuser@localhost:~/env/smrtcluster$
+
+==To install the latest development version:==
+
+The development version was used in this tutorial to take advantage of the latest bugfixes including support for the new C3 compute-optimized EC2 instances.
+
+===Download ZIP file===
+
+ wget https://github.com/jtriley/StarCluster/archive/develop.zip
+
+ --2013-11-26 11:06:51--  https://github.com/jtriley/StarCluster/archive/develop.zip
+ Resolving github.com (github.com)... 192.30.252.130
+ Connecting to github.com (github.com)|192.30.252.130|:443... connected.
+ HTTP request sent, awaiting response... 302 Found
+ Location: https://codeload.github.com/jtriley/StarCluster/zip/develop [following]
+ --2013-11-26 11:06:51--  https://codeload.github.com/jtriley/StarCluster/zip/develop
+ Resolving codeload.github.com (codeload.github.com)... 192.30.252.146
+ Connecting to codeload.github.com (codeload.github.com)|192.30.252.146|:443... connected.
+ HTTP request sent, awaiting response... 200 OK
+ Length: unspecified [application/zip]
+ Saving to: `develop.zip'
+    
+ [          <=>                                                                  ] 2,476,126   1022K/s   in 2.4s
+ 
+ 2013-11-26 11:06:55 (1022 KB/s) - `develop.zip' saved [2476126]
+ 
+ localuser@localhost:~$
+
+===Unzip file===
+
+ unzip ./develop.zip
+
+ Archive:  ./develop.zip
+ 613822af404f77496996a556d0d298e78900e62c
+   creating: StarCluster-develop/
+   inflating: StarCluster-develop/.gitignore
+   inflating: StarCluster-develop/.travis.yml
+   inflating: StarCluster-develop/COPYING
+   inflating: StarCluster-develop/COPYING.LESSER
+   inflating: StarCluster-develop/Changelog
+   inflating: StarCluster-develop/MANIFEST.in
+ .
+ .
+ .
+ finishing deferred symbolic links:
+   StarCluster-develop/docs/sphinx/changelog.rst -> ../../Changelog
+ localuser@localhost:~$
+
+===Install StarCluster===
+
+ cd ./StarCluster-develop/
+ sudo python setup.py install
+
+ [sudo] password for localuser:
+ running install
+ .
+ .
+ .
+ Using /usr/local/lib/python2.7/dist-packages
+ Finished processing dependencies for StarCluster==0.9999
+ localuser@localhost:~/StarCluster-develop$
+
+The following packages are optional and used for generating resource load plots when running load balancing. (EXPERIMENTAL)
+
+ sudo pip install matplotlib
+ sudo pip install numpy
+
+==StarCluster Configuration==
+
+===Start `starcluster` and create default files:===
+
+    $ starcluster help
+    StarCluster - (http://star.mit.edu/cluster) (v. 0.9999)
+    Software Tools for Academics and Researchers (STAR)
+    Please submit bug reports to starcluster@mit.edu
+    
+    !!! ERROR - config file /home/jkaralius/.starcluster/config does not exist
+    
+    Options:
+    --------
+    [1] Show the StarCluster config template
+    [2] Write config template to /home/jkaralius/.starcluster/config
+    [q] Quit
+    
+    Please enter your selection: 2
+    
+    >>> Config template written to /home/jkaralius/.starcluster/config
+    >>> Please customize the config template
+    
+
+Use the config file template found [https://raw.github.com/jkaralius/SMRTCluster/master/config here].
+
+    $ cd ~/.starcluster
+    $ wget https://raw.github.com/jkaralius/SMRTCluster/master/config
+
+
+==Edit `config` with AWS Profile Settings==
+
+You will need the following security credentials:
+
+* AWS Access Key ID
+* AWS Secret Access key
+* AWS User Name
+
+
+**If you must retrieve existing secret access keys:**
+Go to the legacy [https://portal.aws.amazon.com/gp/aws/securityCredentials Security Credentials] page and then save your keys in a secure location. The legacy Security Credentials page will be removed in the near future.
+
+For more information on [http://aws.amazon.com/documentation/iam/ AWS Security Credentials].
+
+**[[SMRTCluster AMI]] is currently set to private**
+
+
+===Defining EC2 Keypairs===
+
+See ``starcluster createkey --help`` for instructions on how to create a new keypair.
+
+=Create EBS Volumes for SMRT Analysis jobs and SMRT cell Data=
+
+Data can be either housed in a single volume, or split into multiple volumes, which can be added or deleted at will.  The decision is yours.
+
+Example volume names
+
+ pacbio-smrtanalysis
+ pbdata-yeast
+ pbdata-ecoli
+ pbdata-dmel
+ pbdata-human10x
+ pbdata-AtLer-0
+ mydata-projectname
+
+==Create volume for SMRT Analysis installation==
+
+ starcluster createvolume --detach-volume --shutdown-volume-host --name=pacbio-smrtanalysis 300 us-east-1d
+
+Take note of the volume ID (vol-99999999), which will be reported in the `starcluster` output, or use an existing volume listed in your EC2 console.
+
+ >>> New volume id: vol-99999999
+
+
+Define volume in ~/.starcluster/config
+
+ [volume pacbio-smrtanalysis]
+ # attach vol-99999999 to /mnt/ebs/pacbio/smrtanalysis on master node and NFS-share to worker nodes
+ VOLUME_ID = vol-99999999
+ MOUNT_PATH = /mnt/ebs/pacbio
+
+
+Add volume name to VOLUMES for your cluster template
+
+ VOLUMES = pacbio-smrtanalysis
+
+==Create volume for PacBio public data [OPTIONAL]==
+
+Public release data from PacBio can be loaded onto EBS volumes for analysis.
+
+===Create EBS Volume===
+
+ starcluster createvolume --detach-volume --shutdown-volume-host --name=pacbio-pbdata 300 us-east-1d
+
+Change volume size and region as appropriate. For help with this command, run
+
+ starcluster cv help
+
+Take note of the volume ID (vol-99999999), which will be reported in the `starcluster` output, or use an existing volume listed in your EC2 console.
+
+Define volume in ~/.starcluster/config
+
+ [volume pacbio-pbdata]
+ # attach vol-99999999 to /mnt/ebs/pacbio/smrtanalysis on master node and NFS-share to worker nodes
+ VOLUME_ID = vol-99999999
+ MOUNT_PATH = /mnt/ebs/pbdata
+
+
+Add volume name to VOLUMES for your cluster template
+
+ VOLUMES = pacbio-smrtanalysis, pacbio-pbdata
+
+===Copy Files to EBS Volume===
+
+Volume must be attached to a host.  SSH into the host and use AWS CLI to transfer files. 
+'''Remove the --dryrun option from each command to actually perform the transfer.'''
+
+E. coli
+Configure AWS CLI
+ aws configure
+
+Create data directory in EBS volume
+ mkdir -pv /mnt/ebs/pbdata/pub/ecoli-k12-P4C2-20KSS
+
+Sync files from S3 bucket
+ aws s3 sync s3://files.pacb.com/datasets/secondary-analysis/ecoli-k12-P4C2-20KSS /mnt/ebs/pbdata/pub/ecoli-k12-P4C2-20KSS/  --dryrun
+
+
+Drospohila (not public)
+Configure AWS CLI
+ aws configure
+
+ mkdir -pv /mnt/ebs/pbdata/pub/dmel
+ aws s3 sync s3://files.pacb.com/Users/jlandolin/dmel /mnt/ebs/pbdata/pub/dmel/ --dryrun
+
+
+Yeast
+ mkdir -pv /mnt/ebs/pbdata/pub/yeast; \
+ aws s3 sync s3://datasets.pacb.com/2013/Yeast/ /mnt/ebs/pbdata/pub/yeast/  --dryrun
+
+=Launch StarCluster=
+
+ starcluster start smrtclust
+
+The startup process will take a few minutes, can vary between 4-8 minutes for a 6-node cluster.
+
+
+=Set up SMRT Analysis on New Cluster=
+
+Log into _master_ node using the _starcluster_ command:
+
+ starcluster sshmaster smrtclust
+
+Create SMRT Analysis installation directory ($SEYMOUR_HOME):
+
+ mkdir -pv /mnt/ebs/pacbio/smrtanalysis /mnt/ebs/pbdata/pub
+ chown -R smrtanalysis:smrtanalysis /mnt/ebs
+
+
+Switch to `smrtanalysis` user:
+
+ root@master:~# su smrtanalysis
+
+Define $SMRT_ROOT
+
+ smrtanalysis@master:/root$ SMRT_ROOT=/mnt/ebs/pacbio/
+
+cd into $SMRT_ROOT
+
+ smrtanalysis@master:/root$ cd $SMRT_ROOT
+
+
+Download the latest SMRT Analysis executable from [http://pacbiodevnet.com PacBio DevNet]
+
+ smrtanalysis@master:/mnt/ebs/pacbio$ wget http://files.pacb.com/software/smrtanalysis/2.1.1/smrtanalysis-2.1.1-ubuntu-12.04.run
+
+ '''Use the installer found in /mnt/smrtanalysis instead'''
+
+Run SMRT Analysis installation program.
+
+ smrtanalysis@master:/mnt/ebs/pacbio$ bash /mnt/smrtanalysis/smrtanalysis-2.1.1.-ubuntu-12.04.run
+
+Moving toward this...
+ smrtanalysis@master:/mnt/ebs/pacbio$ bash /mnt/smrtanalysis/smrtanalysis-2.1.1.-ubuntu-12.04.run < /mnt/smrtanalysis/.smrtanalysis.default_install.cfg
+
+Then automatic installation
+
+'''Make sure to edit NPROC in $SEYMOUR_HOME/analysis/etc/smrtpipe.rc if master node has less slots than compute nodes.'''
+
+(Example output from installation script)[[smrtanalysis 2.2_installation_output]]
+
+
+====Exit out of `smrtanalysis` profile.====
+
+ smrtanalysis@master:/mnt/ebs/pacbio$ exit
+ exit
+ root@master:~#
+
+
+You should be back at _root_ user.
+
+====Start `tomcat` and `kodos` daemons as _root_====
+    root@master:~# /etc/init.d/tomcatd start
+    Using CATALINA_BASE:   /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat
+    Using CATALINA_HOME:   /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat
+    Using CATALINA_TMPDIR: /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/temp
+    Using JRE_HOME:        /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/java
+    Using CLASSPATH:       /mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/bin/bootstrap.jar:/mnt/ebs/pacbio/smrtanalysis/install/smrtanalysis-2.2.0.129345/redist/tomcat/bin/tomcat-juli.jar
+
+    root@master:~# /etc/init.d/kodosd start
+     * starting Kodos Secondary Auto-Analysis Daemon
+    root@master:~#
+
+SMRT Portal should be running and accessible at the Public DNS for the _master_ node.
+
+The Public DNS can be found by running
+ starcluster listclusters
+or through the [EC2 dashboard](https://console.aws.amazon.com/ec2)
+
+Example:
+(http://ec2-54-242-187-140.compute-1.amazonaws.com:8080)
+
+=Terminating Cluster=
+
+
+ starcluster terminate smrtclust
